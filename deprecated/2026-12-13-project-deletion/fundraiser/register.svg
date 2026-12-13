@@ -1,0 +1,121 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 520 320" fill="none" stroke="#231c39" stroke-width="3.6" stroke-linejoin="round" stroke-linecap="round">
+  <defs>
+    <path id="spark" d="M0-19C2-6 5-3 16 0 5 2 2 5 0 19-3 6-5 3-16 0-5-3-2-6 0-19Z"/>
+    <g id="coin">
+      <path d="M-32 0v10a32 10 0 0 0 64 0V0" fill="#ffa93e"/>
+      <path d="M-20 8v8M-10 10v9M0 10v9M10 10v9M20 8v8" stroke-width="2.5"/>
+      <ellipse rx="32" ry="10" fill="#ffd65b"/>
+      <path d="M-20-1q6-4 21-4" stroke="#fff3b5" stroke-width="3"/>
+    </g>
+    <g id="key" stroke-width="3">
+      <path d="M1 11 6 3h23v7q0 2-2 5l-4 6q-1 2-5 2H4q-4 0-4-4v-5Z" fill="#9b8ae4"/>
+      <path d="M7 2q1-2 5-2h14q5 0 2 5l-5 8q-1 2-5 2H4q-6 0-3-5Z"/>
+    </g>
+    <g id="row" fill="#fffcf5">
+      <use xlink:href="#key"/>
+      <use xlink:href="#key" x="36"/>
+      <use xlink:href="#key" x="72"/>
+      <use xlink:href="#key" x="108"/>
+    </g>
+  </defs>
+
+  <g stroke="none" fill="#cec4ff">
+    <ellipse cx="257" cy="269" rx="215" ry="26"/>
+    <ellipse cx="377" cy="276" rx="105" ry="17"/>
+  </g>
+  <!-- Little bursts of color around the counter -->
+  <use xlink:href="#spark" x="102" y="75" fill="#ffd353" transform="rotate(-9 102 75)"/>
+  <use xlink:href="#spark" x="441" y="124" fill="#fff" transform="rotate(11 441 124)"/>
+  <use xlink:href="#spark" fill="#ffcc44" transform="translate(474 86) scale(.71)"/>
+  <use xlink:href="#spark" fill="#fff" transform="translate(32 194) scale(.64)"/>
+  <g stroke="#8d79f3" stroke-width="4.5">
+    <path d="m354 59 8-21m7 27 20-17m-10 28 16-4"/>
+    <path d="m51 127-14-11m9 25-16-3"/>
+  </g>
+  <g stroke="none" fill="#aa95ff">
+    <circle cx="155" cy="36" r="5"/><circle cx="58" cy="88" r="3"/>
+    <circle cx="493" cy="169" r="5"/><circle cx="420" cy="39" r="3"/>
+    <circle cx="32" cy="254" r="4"/>
+  </g>
+
+  <!-- Shopping bag -->
+  <g transform="rotate(-9 121 210)">
+    <path fill="#ec7190" d="m62 146 43-11h89l-42 13Z"/>
+    <path d="M100 154v-24a26 29 0 0 1 52 0v18" stroke-width="5"/>
+    <path fill="#ea7494" d="m151 146 39-10 17 99-41 21-35-11Z"/>
+    <path fill="#ffa8ba" d="M64 146h89l13 110H55Z"/>
+    <path d="M62 243 68 152l78 1" stroke="#ffd1d9"/>
+    <path d="M83 160v-26a24 30 0 0 1 48 0v26" stroke-width="5"/>
+    <circle cx="83" cy="160" r="2" fill="#231c39"/>
+    <circle cx="131" cy="160" r="2" fill="#231c39"/>
+    <path fill="#ffecf1" stroke-width="3.2" d="M98 221c-6-6-22-18-19-29 3-10 15-10 20 0 8-11 20-5 18 6-1 8-13 18-19 23Z"/>
+  </g>
+
+  <!-- Cash register with a roll of receipt paper -->
+  <g transform="matrix(1 .075 0 1 0 -8)">
+    <path d="M144 244h40v29h-40zM288 244h42v29h-42zM359 218h24v29h-24z" fill="#332951"/>
+    <path d="M140 209h198l68-42v54q0 11-9 16l-52 28q-5 3-15 3H140Z" fill="#8970eb"/>
+    <rect x="121" y="194" width="222" height="74" rx="13" fill="#b2a1ff"/>
+    <path d="M122 220h219v10H122Z" fill="#9984f4" stroke="none"/>
+    <rect x="134" y="229" width="194" height="29" rx="7" fill="#fff9ee" stroke-width="3.3"/>
+    <rect x="187" y="238" width="75" height="9" rx="4.5" fill="#3c3452"/>
+    <circle cx="305" cy="244" r="3.8" fill="#231c39" stroke="none"/>
+    <path d="M167 96q0-13 11-19l20-10q6-3 17-3h177q17 0 17 17v103q0 8-8 12l-50 26q-5 3-14 3l-16-23Z" fill="#8c73f1"/>
+    <path d="M187 78h181q16 0 16 17v44q0 10-6 20l-34 54H118l39-63q6-9 6-19V97q0-19 24-19Z" fill="#b9a7ff"/>
+    <path d="M169 126V97q0-13 18-13h178" stroke="#e5dbff" stroke-width="4"/>
+    <path d="M186 78h180q12 0 16 8l24-14q-4-8-15-8H213q-10 0-17 4l-21 12Z" fill="#d4c9ff" />
+    <path d="M200 71h116" stroke-width="5"/>
+    <path d="M212 71q0-32-13-56l12 4 9-6 11 5 10-7 11 6 10-6 11 6 11-6 11 5q12 21 11 55Z" fill="#fffdf8"/>
+    <path d="M300 67q-1-29-12-50l6 2q9 20 10 48Z" fill="#ded8fd" stroke="none"/>
+    <path d="M224 32h29m14 0h13m-53 12h36m8 0h12m-54 12h16m24 0h16" stroke="#9287b4" stroke-width="4"/>
+
+    <!-- Display -->
+    <rect x="179" y="93" width="151" height="52" rx="10" fill="#403559"/>
+    <rect x="185" y="99" width="139" height="40" rx="6" fill="#92eac7" stroke-width="2.8"/>
+    <path d="m203 101-16 24v8q0 4 4 4h2l25-36Zm22 0-25 36h7l25-36Z" fill="#bff7d9" stroke="none"/>
+    <g fill="#241e38" stroke="none">
+      <rect x="228" y="110" width="7" height="14" rx="3.5"/>
+      <rect x="274" y="110" width="7" height="14" rx="3.5"/>
+    </g>
+    <g fill="#ff918d" stroke="none">
+      <ellipse cx="222" cy="125" rx="6.5" ry="4"/>
+      <ellipse cx="288" cy="125" rx="6.5" ry="4"/>
+    </g>
+    <path d="M244 121q10 14 21 0" stroke-width="4"/>
+    <circle cx="356" cy="109" r="10" fill="#ffcf58"/>
+    <path d="M347 131h18m-18 9h18" stroke-width="3"/>
+
+    <!-- Sloped keyboard and lip -->
+    <path d="m162 149-44 56q-3 4-3 9t6 9q3 2 11 2h202q10 0 14-6l32-60 4-11Z" fill="#a38bf9"/>
+    <path d="M162 149H382l-34 56q-3 6-12 6H119q-6 0-1-8Z" fill="#d7cdff"/>
+    <g transform="translate(171 151) skewX(-3) scale(.96 .79)">
+      <use xlink:href="#row"/>
+      <use xlink:href="#key" fill="#ffb4c1" x="144"/>
+      <use xlink:href="#row" x="-15" y="25"/>
+      <use xlink:href="#key" x="129" y="25" fill="#ffdf75"/>
+      <use xlink:href="#row" x="-30" y="50"/>
+      <use xlink:href="#key" x="114" y="50" fill="#ffdf75"/>
+    </g>
+    <g stroke-width="3">
+      <path fill="#ee8d35" d="m311 207 27-45 22-8v10q0 3-2 6l-24 40q-1 3-6 3h-13q-4 0-4-6Z"/>
+      <path fill="#ffca4e" d="M340 155q2-4 6-4h11q6 0 3 5l-26 46q-2 4-6 4h-14q-5 0-2-5Z"/>
+      <path d="m393 167 8-5m-8 14 8-5m-8 14 8-5"/>
+    </g>
+  </g>
+
+  <!-- Loose change -->
+  <g transform="translate(413 262)" stroke-width="3.3">
+    <use xlink:href="#coin" x="2" y="-3"/>
+    <use xlink:href="#coin" x="-1" y="-16"/>
+    <use xlink:href="#coin" x="3" y="-29"/>
+    <use xlink:href="#coin" x="1" y="-42"/>
+  </g>
+  <g transform="translate(447 254) rotate(15)">
+    <ellipse rx="30" ry="36" fill="#ffac39"/>
+    <ellipse cx="7" rx="29" ry="36" fill="#ffd85c"/>
+    <ellipse cx="7" rx="22" ry="28" stroke="#f5a238" stroke-width="3"/>
+    <path d="M15-11C4-19-7-6 5-1l5 2c12 5 0 20-12 10M8-18 6 18" stroke-width="4"/>
+    <path d="M-27-9h5m-7 9h6m-5 9h6" stroke-width="2.5"/>
+  </g>
+  <use xlink:href="#coin" transform="translate(94 268) rotate(-4) scale(.85)"/>
+</svg>
