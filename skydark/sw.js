@@ -1,6 +1,6 @@
 // Build replaces these markers with an immutable public-asset revision/list.
-const CACHE_NAME = 'skydark-public-91fc35ede937aea0';
-const PUBLIC_ASSETS = ["/skydark/assets/index-B6EuJXZ4.js","/skydark/assets/index-BZv6nZi0.css","/skydark/favicon.svg","/skydark/icons/apple-touch-icon.png","/skydark/icons/icon-192.png","/skydark/icons/icon-512.png","/skydark/icons/maskable-512.png","/skydark/manifest.webmanifest","/skydark/offline.html"];
+const CACHE_NAME = 'skydark-public-fe112cd76683275f';
+const PUBLIC_ASSETS = ["/skydark/assets/index-BsB7ed6y.js","/skydark/assets/index-OfFzHpY2.css","/skydark/favicon.svg","/skydark/icons/apple-touch-icon.png","/skydark/icons/icon-192.png","/skydark/icons/icon-512.png","/skydark/icons/maskable-512.png","/skydark/manifest.webmanifest","/skydark/offline.html"];
 const OFFLINE_URL = '/skydark/offline.html';
 
 self.addEventListener('message', event => {
