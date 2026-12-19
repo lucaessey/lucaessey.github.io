@@ -1,50 +1,140 @@
 // All game rules are local. The point balance is derived from completed missions and purchases.
 const Game = (() => {
   const jobs = ['Distractor', 'Attack', 'Spy'];
+  // Each assignment gives the three players different parts of the same stunt.
+  // The last three fields belong to Distractor, Attack and Spy, in that order.
   const hq = [
-    ['Operation Nightfall', 'Recover a small game token from the living room and return it to base without making a sound.',
-      'Give the all-clear with a silent hand signal.', 'Bring your team’s token back to base.'],
-    ['Operation Echo', 'Turn the front door into a listening post. Recreate a secret rhythm from inside the house.',
-      'Tap a short rhythm on your own notebook.', 'Repeat the rhythm with a pencil at base.'],
-    ['Operation Firefly', 'Mark a trail from base to the back door with paper stars, then recover the constellation in reverse.',
-      'Make a trail of stars on tables or chairs.', 'Collect the stars in reverse order.'],
-    ['Operation Switch', 'Set up a pretend vault near the inside garage door. Swap two paper tokens and return to base.',
-      'Draw a vault on paper and set it on a table.', 'Swap the tokens at the vault. Stay indoors.'],
-    ['Operation Bluebird', 'Hide a blue paper bird in a shared room and lead the squad there using gestures alone.',
-      'Set the bird among your toys and mime its location.', 'Find the bird and fly it back to HQ.'],
-    ['Operation Eclipse', 'Create a miniature museum of toys. Have one agent rearrange the exhibit and uncover the changes.',
-      'Rearrange the toys while the others look away.', 'Restore the original exhibit from memory.'],
-    ['Operation Compass', 'Draw a map of an imaginary island in the living room. Use it to guide a teammate to the treasure.',
-      'Mark a paper treasure’s location on your map.', 'Follow the map and retrieve the treasure.'],
-    ['Operation Stardust', 'Invent a secret constellation using stickers on paper. Send its pattern to base without showing the page.',
-      'Draw the pattern and describe it without pointing.', 'Rebuild the constellation from the clues.']
+    ['Operation Couch Raid', 'Sneak a cushion from the couch to HQ. If the lookout turns around, freeze!',
+      'Do your best robot dance to distract the lookout.',
+      'Move the cushion while the lookout faces away. Put it back after the raid.',
+      'Play lookout. Turn around three times and call out anyone still moving.'],
+    ['The Sock Switch', 'Swap two pairs of your own socks between rooms. Get both pairs home without dropping one.',
+      'Carry an empty laundry basket as a decoy.',
+      'Deliver one pair to each room, then switch them back.',
+      'Check the colors at both stops and catch any mismatched pairs.'],
+    ['Operation Penguin', 'Waddle across the living room with a rolled sock between your knees. Every agent gets a turn.',
+      'Start the relay and try to keep a straight face.',
+      'Take the sock for the middle stretch without using your hands to steady it.',
+      'Waddle the last stretch and report how many times the sock fell.'],
+    ['The Plush Rescue', 'Rescue a stuffed animal from the far end of the couch. Transport it on a pillow like royalty.',
+      'Give a royal announcement to open the rescue route.',
+      'Lift the stuffed animal onto the pillow and carry it to HQ.',
+      'Walk alongside the rescue and call a stop if the passenger starts to slip.'],
+    ['Laser Lockdown', 'Cross the room through an invisible laser maze. Freeze the instant you hear “zap.”',
+      'Make laser sounds and throw in a few fake countdowns.',
+      'Tiptoe to the far wall, touch it and get back to HQ.',
+      'Call “zap” three times. Check that Attack freezes each time.'],
+    ['The Hat Job', 'Sneak your own hat into another room. Switch who wears it twice before you get back.',
+      'Pretend to be a fashion reporter and announce the first switch.',
+      'Wear the hat into the next room and pass it to Spy.',
+      'Wear it halfway back, then hand it to Distractor for the finish.'],
+    ['Secret Delivery', 'Get a rolled sock across the room on a spoon. If it drops, restart at the last handoff.',
+      'Carry the spoon to the first stop while humming a spy tune.',
+      'Take the spoon to the second stop without touching the sock.',
+      'Bring it home and report which handoff was trickiest.'],
+    ['Operation Copycat', 'Sneak across the room in single file. Copy the leader’s every move before they turn around.',
+      'Lead the line and mix funny poses into your walk.',
+      'Copy the poses and pass them down the line.',
+      'Match the last pose and call out any move the team missed.'],
+    ['The Book Swap', 'Swap two of your books on a low shelf. Give the detective one chance to spot the switch.',
+      'Keep the detective busy with a ten-second joke.',
+      'Swap the books, then restore them after the guess.',
+      'Study the shelf, look away and identify both books when you turn back.'],
+    ['Silent Cargo', 'Move three empty plastic cups from the table to HQ without letting them clink together.',
+      'Mime a noisy marching band while the team moves.',
+      'Carry the cups one at a time and stack them at HQ.',
+      'Listen for clinks and send any noisy cup back for another try.'],
+    ['Operation Door Dash', 'Touch the inside of the front door, then the back door. Get back to HQ without saying a word.',
+      'Signal which way to go using only your elbows.',
+      'Lead the walk and tap both closed doors.',
+      'Follow the team and report one thing you saw at each stop.'],
+    ['The Double Drop', 'Deliver two toy packages to different rooms, then collect them in the opposite order.',
+      'Mime the two destinations without naming them.',
+      'Deliver the toys and retrieve the second one first.',
+      'Check both deliveries and return the toys to their usual spots.']
   ];
+
   const sides = {
     key: [
-      ['The Golden Key', 'Draw a golden key on paper. Hide it among your own toys and retrieve it using just one clue.',
-        'Place the paper key and give a single clue.', 'Recover the paper key and return it to HQ.'],
-      ['Double Agent', 'Make two paper keys with one tiny difference. Work out which key fits the lock on a drawing.',
-        'Draw the lock and both keys.', 'Choose the matching key and explain why.'],
-      ['The Lost Vault', 'Build a vault from a shoebox and locate it using a three-line riddle.',
-        'Write a riddle about the vault’s location.', 'Solve the riddle and deliver the paper key.']
+      ['Board Game Heist', 'Pick a board game you can borrow, sneak it to HQ, then put it back.',
+        'Act out a different board game as a decoy.',
+        'Carry the closed box to HQ and return it to its spot.',
+        'Pick a game within easy reach and check that the box lands back in the same place.'],
+      ['The Sneaker Job', 'Grab one of your sneakers. Smuggle it to HQ in a pillowcase, then reunite the pair.',
+        'Put on a fake shoe sale to cover the pickup.',
+        'Carry the sneaker in a spare pillowcase and bring it back.',
+        'Check whether it was the left or right shoe before the reveal.'],
+      ['Toy Vault', 'Get three toys out of a toy bin and into HQ. Only one toy can travel at a time.',
+        'Mime the next toy to collect.',
+        'Retrieve the three toys one by one.',
+        'Check every delivery against the clues and put the toys away.'],
+      ['The Blanket Job', 'Take a folded blanket from the couch to HQ without letting a corner touch the floor.',
+        'Lead a fake parade ahead of the cargo.',
+        'Carry the folded blanket to HQ, then take it back.',
+        'Watch the corners and call a stop if one slips.'],
+      ['Operation Red', 'Collect three small red things from your toys and get them all back to their hiding spots.',
+        'Show off a toy of a different color to throw the team off.',
+        'Find three red toys and bring them to HQ.',
+        'Remember where each toy came from and guide the return trip.'],
+      ['The Card Caper', 'Sneak a single playing card from a deck your team can use. Get it to HQ without revealing its face.',
+        'Perform a fake magic trick.',
+        'Carry the top card face down to HQ, then return it.',
+        'Peek at the card before pickup and name it just before the reveal.']
     ],
     signal: [
-      ['Radio Silence', 'Get a secret message across the room using only hand signals. No voices or written words.',
-        'Mime a secret message using only your hands.', 'Act out the decoded message at base.'],
-      ['Echo Chamber', 'Pass a rhythm from Distractor to Attack to Spy. Have Spy tap it back to the group.',
-        'Make a rhythm for Attack to copy.', 'Repeat the rhythm for Spy.'],
-      ['Signal Jam', 'Use a made-up word to send a message between rooms. Have Spy guess what it means.',
-        'Invent the word and give one clue.', 'Deliver the coded message to Spy.']
+      ['Parent Boss Battle', 'Invite one parent to play the boss. You have 30 seconds to make them laugh without touching them.',
+        'Open with your most ridiculous dance.',
+        'Launch a silly-face attack from across the room.',
+        'Count down from 30 and catch the first laugh.'],
+      ['Statue Patrol', 'Ask a parent or teammate to guard the couch. Reach the couch and freeze every time the guard looks.',
+        'Stand off to the side and make funny bird calls.',
+        'Walk toward the couch when the guard turns away. Touch a cushion to win.',
+        'Be the guard or help the parent spot anyone who moves.'],
+      ['Dance Ambush', 'Challenge a willing parent or teammate to copy a ridiculous three-move dance.',
+        'Start with the strangest move you can invent.',
+        'Add two moves, then perform all three together.',
+        'Watch the challenger and judge the replay.'],
+      ['Sock Shootout', 'Challenge a parent who wants to play to a sock toss. Aim only at an empty laundry basket.',
+        'Give the players funny nicknames and announce each turn.',
+        'Take three throws from the same spot as the parent.',
+        'Count baskets for each side and declare the winner.'],
+      ['The Staring Duel', 'Face a willing challenger across the room. First player to smile loses the round. Best of three!',
+        'Make goofy moves where both players can see you.',
+        'Take on the challenger. Blinking is allowed.',
+        'Watch for smiles and keep score.'],
+      ['Mirror Match', 'Recruit a parent or teammate to be your mirror. See if you can trick them into moving the wrong way.',
+        'Do a different move beside the leader as a decoy.',
+        'Lead five slow moves, including a fake turn.',
+        'Count how many moves the mirror gets right.']
     ],
     gate: [
-      ['Perimeter Patrol', 'Look for secret symbols in the yard from the back door. With a grown-up, you can scout the yard together.',
-        'Pick a shape to look for and mime it.', 'Find the shape and sketch its location.'],
-      ['Front Door Drop', 'Deliver a paper message to a teammate at the front door checkpoint. Bring back their reply.',
-        'Write a reply using only symbols.', 'Carry both messages between base and the checkpoint.'],
-      ['Garage Outpost', 'Build a checkpoint on the house side of the garage door. Make a flag and get it back to HQ.',
-        'Design a small paper flag.', 'Pick up the flag. Stay inside the house.']
+      ['House Lap', 'Do one lap around the inside of the house as a team. Walk from HQ to the front door, past the couch and back.',
+        'Lead the first stretch with a secret agent walk.',
+        'Take the lead at the closed front door and guide everyone past the couch.',
+        'Bring the team back to HQ and confirm all three agents made the lap.'],
+      ['Back Door Relay', 'Pass a rolled sock from HQ to the inside of the back door and back. Every agent carries it.',
+        'Start with a fake pass, then take the sock halfway.',
+        'Carry it to the closed back door and hand it to Spy.',
+        'Return the sock to HQ and name both agents who carried it.'],
+      ['The Great Escape', 'Stage a pretend escape from the living room. Your finish line is the inside of the closed front door.',
+        'Give a fake countdown, then signal the real start.',
+        'Guide the crew to the finish line without speaking.',
+        'Check that the whole team arrives and the door stays shut.'],
+      ['Garage Checkpoint', 'Patrol the hallway on the house side of the garage door. Turn back at the closed door and regroup at HQ.',
+        'Choose a funny password for the checkpoint.',
+        'Lead the team to the door and give the password.',
+        'Guard the indoor checkpoint and guide the return trip.'],
+      ['Room Roulette', 'Visit three rooms in the order your teammate calls. Walk back through them in reverse.',
+        'Choose three rooms on the same floor and call them out.',
+        'Lead everyone through the three rooms in order.',
+        'Remember the route and lead the crew back in reverse.'],
+      ['The Midnight Loop', 'Walk a silent loop past the couch, a table and the front door. Keep the lights on and the door shut.',
+        'Signal a fake turn followed by the real direction.',
+        'Lead the silent loop and pause at each checkpoint.',
+        'Listen for squeaky footsteps and report the quietest stretch.']
     ]
   };
+
   const rewards = [
     {id:'music', title:'Spy Music', cost:1},
     {id:'signals', title:'Silent Signals', icon:'radio', cost:2, tier:'Rookie',
@@ -93,25 +183,26 @@ const Game = (() => {
 
   function assignment(state, kind, custom) {
     const number = state.history.length + 1;
-    const cycle = state.history.filter(m => m.kind === kind).length;
     const templates = sides[kind] || hq;
+    // Older missions still count toward difficulty, but won't skip new assignments.
+    const cycle = state.history.filter(m => m.kind === kind && templates.some(([name]) => name === m.title)).length;
     const index = kind === 'hq' ? cycle + state.remix : cycle;
-    const [title, objective, distract, attack] = templates[index % templates.length];
+    const [title, objective, distract, attack, spy] = templates[index % templates.length];
     const extra = {hq:0, key:0, signal:1, gate:2, custom:0}[kind];
     const level = (state.history[0]?.level || 0) + 1 + extra;
     const tier = Math.min(3, Math.floor((level - 1) / 2));
     const difficulty = ['Easy', 'Medium', 'Hard', 'Expert'][tier];
-    // Alternate a longer recall task with a longer team signal.
-    const details = Math.floor(level / 2) + 1;
-    const signs = Math.ceil(level / 2);
-    const tasks = [
-      custom ? 'Create a diversion with a gesture or rhythm.' : distract,
-      custom ? 'Carry out the main objective with the game props.' : attack,
-      `Back at base, recall ${details === 1 ? 'one detail' : details + ' details'} about the scene without looking.`
-    ];
+    const tasks = custom
+      ? ['Start a diversion for the other agents.', 'Lead the main action and get the team back to HQ.', 'Check the objective and report the result.']
+      : [distract, attack, spy];
+
+    // Keep the first mission simple. Alternate recall and signal challenges after that.
+    if (level >= 2) {
+      tasks[2] += ` Recall ${Math.floor(level / 2) + 1} details at HQ.`;
+    }
     if (level >= 3) {
-      tasks[0] += ` Finish with ${signs} hand signs.`;
-      tasks[1] += ` Copy the hand signs${level >= 7 ? ' in reverse' : ' in order'}.`;
+      tasks[0] += ` Finish with ${Math.ceil(level / 2)} hand signs.`;
+      tasks[1] += ` Copy the signs${level >= 7 ? ' in reverse' : ' in order'}.`;
     }
     const team = nextTeam(state.history[0]?.team);
     return {

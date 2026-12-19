@@ -6,7 +6,7 @@
   const key = 'spyhq.1';
   const pages = { missions:['Missions','crosshair'], intel:['Intel Vault','folder-closed'], shop:['Spy Shop','gift'] };
   const categories = ['Clue', 'Code', 'Plan', 'Report', 'Other'];
-  const types = {key:'Retrieval', signal:'Communication', gate:'Recon', nightfall:'HQ'};
+  const types = {key:'Heist', signal:'Showdown', gate:'Patrol', nightfall:'HQ'};
   const jobIcons = ['megaphone', 'zap', 'eye'];
   let state = Game.initial();
   let board = 'available';
@@ -167,23 +167,17 @@
       </form>`, icon('users-round') + ' Team setup');
   }
 
-  const safePlay = 'Only use game props and agreed play areas. Keep the adventure pretend.';
-  function safety(m) {
-    if (m.kind === 'gate' && !m.title.includes('Garage')) {
-      return 'Play inside, or go into the yard with an adult’s permission and company. Stay together.';
-    }
-    return safePlay;
-  }
+  const safePlay = 'Play indoors. Use things you’re allowed to borrow and only involve people who want to play.';
 
   function missionForm(custom) {
     const m = custom || {title:'',objective:'',art:'key',id:''};
     modal(custom ? 'Edit Mission' : 'Create Mission', `<form data-form="mission" data-id="${m.id}">
-      <label>Mission name<input autofocus name="title" required maxlength="44" placeholder="Operation Firefly" value="${escape(m.title)}"></label>
+      <label>Mission name<input autofocus name="title" required maxlength="44" placeholder="Operation Sock Swap" value="${escape(m.title)}"></label>
       <label>Objective<textarea name="objective" required rows="3" maxlength="400" placeholder="What should your team do?">${escape(m.objective)}</textarea></label>
       <fieldset><legend>Cover art</legend><div class="covers">
         ${['key','signal','gate'].map(id => `<label class="cover-${id}"><input type="radio" name="art" value="${id}" ${m.art === id ? 'checked' : ''} aria-label="${types[id]}"><span>${icon('check',15)}</span></label>`).join('')}
       </div></fieldset>
-      <p class="hint">HQ adds a memory challenge and assigns three jobs when you start. ${safePlay}</p>
+      <p class="hint">HQ assigns three jobs when you start. ${safePlay}</p>
       ${footer(custom ? 'Save Changes' : 'Create Mission')}
     </form>`, icon('clipboard-list')+' Custom assignment');
   }
@@ -217,7 +211,7 @@
           <span><strong>${job}</strong><span class="task">${escape(m.tasks[j])}</span></span>
           <span class="members">${teamNames(m,j)}</span>
         </label>`).join('')}</div>
-      ${past ? '' : `<p class="hint">${safety(m)}</p>`}
+      ${past ? '' : `<p class="hint">${safePlay}</p>`}
       ${active ? `<textarea aria-label="Mission intel" id="report" maxlength="3000" rows="2" placeholder="Optional intel to save in the vault…">${escape(m.report || '')}</textarea>` : ''}
       ${buttons}`, icon(past ? 'circle-check' : 'radio') + label, 'briefing');
   }
