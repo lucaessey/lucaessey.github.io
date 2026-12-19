@@ -1,3 +1,11 @@
+// Touch directions are named from the seat facing the pad. Soccer's up key
+// triggers a jump, which stays the same action from either side.
+function arcadeTouchInput(player, move, name) {
+  if (player===0 || name==='action' || (move==='jump' && name==='up')) return name;
+  return {left:'right',right:'left',up:'down',down:'up'}[name];
+}
+if(typeof module!=='undefined') module.exports=arcadeTouchInput;
+
 // The arcade runs in its own dialog. Missions and the points balance stay independent.
 function createArcade(icon) {
   const games=Arena.games;
@@ -89,11 +97,14 @@ function createArcade(icon) {
     const dirs={side:['left','right'],jump:['left','up','right'],all:['up','left','down','right'],vertical:['up','down']}[g.move] || [];
     const list=g.button ? [...dirs,'action'] : dirs;
     const controls=list.map(name=>{
+      if (touch) {
+        const input=arcadeTouchInput(i,g.move,name);
+        const label=name==='action'?g.button:g.move==='jump' && name==='up'?'Jump':name;
+        return `<button tabindex="-1" data-input="${keyboard[i][input]}" class="pad-${name}" aria-label="P${i+1} ${label}">${names[label] || label}</button>`;
+      }
       const code=keyboard[i][name];
-      const label=name==='action'?g.button:names[name];
-      if (touch) return `<button tabindex="-1" data-input="${code}" class="pad-${name}" aria-label="P${i+1} ${name==='action'?g.button:name}">${label}</button>`;
       const key=code.replace('Key','').replace('ArrowLeft','←').replace('ArrowRight','→').replace('ArrowDown','↓').replace('ArrowUp','↑');
-      return `<kbd>${key}</kbd>${name==='action'?`<span>${label}</span>`:''}`;
+      return `<kbd>${key}</kbd>${name==='action'?`<span>${g.button}</span>`:''}`;
     }).join('');
     return `<div class="controller team${i} layout-${g.move || 'solo'}">
       <b>P${i+1}</b>${controls}</div>`;
