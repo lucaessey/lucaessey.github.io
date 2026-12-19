@@ -1,7 +1,7 @@
 {
   "githubUsername": "lucaessey",
   "domain": "www.deepfriedpixels.com",
-  "preserveDirectories": ["books", "cowbell", "friday", "logic-puzzle", "neon-pong", "spudville", "fundraiser", "skydark"],
+  "preserveDirectories": ["books", "cowbell", "friday", "logic-puzzle", "neon-pong", "spudville", "fundraiser", "skydark", "spy"],
   "projects": [
     {
       "title": "Wordventure",
