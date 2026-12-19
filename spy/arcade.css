@@ -1,0 +1,196 @@
+/* Four navigation choices share the original header. */
+@media (min-width:781px) and (max-width:1030px) {
+  nav {gap:16px}
+  nav a {font-size:14px;gap:6px}
+  .header-inner {gap:10px}
+  .controls {gap:10px}
+  .controls .crew {padding-left:10px}
+}
+@media (min-width:781px) and (max-width:886px) {
+  nav a {flex-direction:column;gap:4px;font-size:12px}
+  nav a .icon {width:18px}
+}
+@media (max-width:495px) {
+  nav {min-height:56px;gap:0}
+  nav a {flex:1;flex-direction:column;gap:3px;font-size:11px;white-space:nowrap}
+  nav a svg {height:18px;width:18px}
+}
+
+.library-heading .switch {flex:none}
+.library .game-card {display:flex;border-color:#293849}
+.library button.game-card:hover {border-color:var(--green)}
+.box-art {position:relative;width:100%;overflow:hidden;background:#0b1423;aspect-ratio:2.1}
+.box-art img {display:block;object-fit:cover;width:100%;height:100%}
+.game-copy {display:flex;align-items:center;justify-content:space-between;gap:8px;padding:18px;width:100%;flex:1}
+.game-copy p {font-size:13px;color:#afbed2;margin:4px 0 0;line-height:1.45}
+.game-copy span {
+  display:grid;place-items:center;flex:none;width:37px;height:37px;border-radius:50%;
+  color:var(--green);background:#173b39;border:1px solid #285a51
+}
+.game-copy span .icon {margin-left:2px}
+.game-card:hover .game-copy span {background:var(--green);color:#072123}
+@media (max-width:950px) {.library {grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:650px) {
+  .library-heading {align-items:flex-start;flex-direction:column;gap:14px}
+  .library-heading .switch button {font-size:12px;padding:9px 15px}
+}
+@media (max-width:570px) {.library {grid-template-columns:1fr}}
+
+/* Shared two-player stage */
+#arcade {
+  --space:135px;
+  padding:0;background:#0c1523;max-height:100dvh;overscroll-behavior:contain;
+  width:min(1040px,96vw,calc((100dvh - var(--space))*2));border:1px solid #354861;
+  user-select:none;-webkit-user-select:none;touch-action:manipulation;
+}
+#arcade::backdrop {background:#030814e8}
+#arcade.touch {--space:204px}
+.match-bar,.match-score,.game-tools,.game-controls,.controller,.game-actions {display:flex;align-items:center;justify-content:center}
+.match-bar {position:relative;height:59px;justify-content:space-between;padding:0 16px;gap:8px}
+#match-title {font-size:20px;padding:0;margin:0;letter-spacing:-.65px}
+.game-tools {gap:5px}
+.game-tools button {
+  color:#bdccdf;display:flex;align-items:center;justify-content:center;border-radius:8px;
+  min-width:35px;height:35px;font-size:12px;padding:0 6px
+}
+.game-tools button:hover {color:var(--green);background:#1b2a3f}
+.team0 {--team:#50f4c1}
+.team1 {--team:#ffa45f}
+.match-score {position:absolute;left:50%;transform:translateX(-50%);font:700 16px var(--heading)}
+.match-score b {color:var(--muted);font-size:13px;min-width:92px;text-align:center}
+.match-score strong {color:var(--team);display:flex;align-items:center;gap:11px;white-space:nowrap;font-size:14px}
+.match-score span {color:white;font-size:22px;min-width:22px;text-align:center;font-variant-numeric:tabular-nums}
+.stage {position:relative;width:100%;isolation:isolate;aspect-ratio:2;background:#0b0f1e}
+.stage canvas {width:100%;height:100%;display:block;touch-action:none}
+.game-overlay {
+  position:absolute;inset:0;display:grid;place-items:center;text-align:center;
+  background:linear-gradient(90deg,#05122b40,#02071c99,#05122b40)
+}
+.game-overlay[hidden] {display:none}
+.instructions {
+  width:min(430px,80%);border-radius:16px;border:1px solid #455873;
+  box-shadow:0 12px 50px #0005;background:#0b1424f5;padding:25px;
+}
+.instructions h3 {font:700 42px/1 Barlow,sans-serif;text-transform:uppercase;letter-spacing:.2px}
+.instructions p {font-size:15px;line-height:1.5;margin:14px auto 8px;color:#e1eafa}
+.instructions small {display:block;color:var(--muted)}
+.instructions .switch {width:max-content;max-width:100%;margin:15px auto 0}
+.instructions .switch [aria-pressed=true] {background:#163f3d;color:var(--green);box-shadow:none}
+.game-actions {gap:10px;margin-top:20px}
+.game-actions button {min-width:130px}
+.game-controls {min-height:62px;justify-content:space-between;padding:9px 22px;gap:12px}
+.controller {gap:6px;font-size:13px;color:#bac8dc}
+.controller b {margin-right:8px;color:var(--team);font:700 16px var(--heading)}
+.controller span {margin-left:2px}
+.controller kbd {
+  background:#17263b;border:1px solid #34495e;border-bottom-width:3px;min-width:29px;height:30px;
+  font:600 14px var(--mono);color:#eff5ff;padding:0 7px;display:grid;place-items:center;border-radius:6px
+}
+.controller kbd:has(+span) {margin-left:8px}
+#arcade.touch .game-controls {height:134px;touch-action:none}
+.touch .controller {
+  --size:51px;display:grid;grid-auto-flow:column;grid-auto-columns:max-content;
+  gap:6px;touch-action:none;flex:none;align-items:center
+}
+.touch .controller b {display:none}
+.controller button {
+  display:grid;place-items:center;background:#21354b;border:1px solid #485d76;border-radius:13px;
+  color:var(--team);width:var(--size);height:var(--size);touch-action:none;
+  font-weight:700;font-size:22px;-webkit-touch-callout:none
+}
+.controller button.pad-action {
+  font-size:14px;width:82px;color:#071726;background:var(--team);border:none;margin-left:9px
+}
+.layout-solo button.pad-action {width:min(250px,38vw);margin:0}
+.controller button.held {background:white;color:#091322}
+.touch :is(.layout-all,.layout-vertical,.layout-jump) {grid-template-rows:repeat(2,var(--size))}
+.touch .pad-up {grid-row:1;grid-column:2}
+.touch .layout-vertical :is(.pad-up,.pad-down) {grid-column:1}
+.touch :is(.layout-all,.layout-vertical,.layout-jump) .pad-action {grid-row:1 / 3}
+.touch :is(.layout-all,.layout-jump) .pad-left {grid-row:1 / 3;grid-column:1}
+.touch :is(.layout-all,.layout-jump) .pad-right {grid-row:1 / 3;grid-column:3}
+.touch .pad-down {grid-row:2;grid-column:2}
+@media (max-width:850px),(max-height:570px) {
+  .match-bar {height:48px;padding:0 10px}
+  #match-title {font-size:17px}
+  .match-score b {min-width:69px;font-size:12px}
+  .match-score span {font-size:18px}
+  .match-score strong {gap:5px}
+  .game-controls {min-height:50px;padding:6px 10px}
+  .controller {font-size:12px;gap:4px}
+  .controller kbd {min-width:23px;height:25px;font-size:12px;padding:0 5px}
+  .touch .controller {--size:44px;gap:4px}
+  #arcade.touch .game-controls {height:110px}
+  #arcade.touch {--space:163px}
+  #arcade {--space:107px}
+  .game-tools {gap:0}
+  .game-tools button {min-width:30px}
+  .instructions {padding:14px 20px}
+  .instructions h3 {font-size:32px}
+  .instructions p {font-size:14px;margin:8px 0 5px}
+  .instructions .switch {margin-top:8px}
+  .game-actions {margin-top:12px}
+}
+@media (max-width:660px),(max-height:440px) {
+  #arcade,#arcade.touch {width:100vw;border-radius:0;border:0}
+  #match-title {display:none}
+  .match-score {position:static;transform:none}
+  .match-bar {height:42px}
+  .game-tools .icon {width:16px}
+  .controller kbd {min-width:18px;padding:0 3px}
+  .controller b {display:none}
+  .controller kbd:has(+span) {margin-left:2px}
+  .controller span {font-size:10px}
+  .game-controls {gap:5px;padding:5px}
+  .touch .controller {--size:clamp(34px,10vw,47px);gap:3px}
+  .controller button.pad-action {width:clamp(48px,13vw,76px);margin-left:1px;font-size:12px}
+  .layout-solo button.pad-action {width:38vw;font-size:16px}
+  .instructions {width:min(400px,94%);padding:10px 12px}
+  .instructions h3 {font-size:26px}
+  .instructions p,.instructions small {font-size:12px}
+  .game-actions {margin-top:8px}
+  .game-actions button {min-height:36px;font-size:13px;min-width:108px}
+  .instructions .switch button {font-size:12px;padding:7px 11px}
+}
+@media (max-width:660px) and (orientation:portrait) {
+  .stage:has(.game-overlay:not([hidden])) {display:grid;aspect-ratio:auto}
+  .stage:has(.game-overlay:not([hidden])) .game-overlay {position:relative;padding:12px 8px}
+  .stage:has(.game-overlay:not([hidden])) .instructions {width:100%;padding:8px 12px;border:0;background:none;box-shadow:none}
+  .instructions p {font-size:14px}
+  .game-actions button {min-height:42px}
+  .game-controls {min-height:64px}
+  #arcade.touch .game-controls {height:150px}
+  .touch .controller {--size:min(12vw,48px)}
+  .touch :is(.layout-all,.layout-jump) .pad-action {grid-row:3;grid-column:1 / 4;width:100%;height:36px}
+  .controller span {display:none}
+}
+@media (max-height:440px) and (orientation:landscape) {
+  #arcade[open] {display:flex;flex-direction:column;align-items:center}
+  .match-bar,.game-controls {width:100%}
+  .stage {width:min(100vw,calc((100dvh - 96px)*2))}
+  .touch .stage {width:min(100vw,calc((100dvh - 134px)*2))}
+  #arcade.touch .game-controls {height:90px}
+  .touch .controller {--size:40px}
+  .controller button.pad-action {width:90px;font-size:14px}
+  .instructions small {display:none}
+  .instructions .switch {margin-top:4px}
+  .instructions p {margin:6px 0 4px;line-height:1.35}
+}
+@media (max-height:340px) {
+  .instructions h3 {display:none}
+  .instructions {padding:6px 9px}
+  .instructions p {font-size:11px}
+  .game-actions button {min-height:31px}
+}
+@media (max-width:385px) {
+  .match-bar {gap:2px;padding:0 4px}
+  .match-score strong {font-size:11px;gap:3px}
+  .match-score b {min-width:58px;font-size:11px}
+  .match-score span {font-size:15px;min-width:16px}
+  .game-tools button {padding:0 4px;min-width:27px;font-size:11px}
+  .controller kbd:has(+span) {margin-left:0}
+}
+@media (max-height:510px) and (orientation:landscape) {
+  #match-title {display:none}
+  .match-score {position:static;transform:none}
+}

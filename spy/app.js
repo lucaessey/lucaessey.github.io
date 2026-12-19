@@ -4,7 +4,7 @@
   const main = $('main');
   const dialog = $('dialog');
   const key = 'spyhq.1';
-  const pages = { missions:['Missions','crosshair'], intel:['Intel Vault','folder-closed'], shop:['Spy Shop','gift'] };
+  const pages = { missions:['Missions','crosshair'], games:['Games','gamepad-2'], intel:['Intel Vault','folder-closed'], shop:['Spy Shop','gift'] };
   const categories = ['Clue', 'Code', 'Plan', 'Report', 'Other'];
   const types = {key:'Heist', signal:'Showdown', gate:'Patrol', nightfall:'HQ'};
   const jobIcons = ['megaphone', 'zap', 'eye'];
@@ -19,6 +19,7 @@
   })[char]);
   const date = value => new Date(value).toLocaleDateString(undefined, {year:'numeric',month:'short',day:'numeric'});
   const icon = (name, size=20) => `<svg aria-hidden="true" class="icon ${name}" width="${size}" height="${size}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">${iconPaths[name]}</svg>`;
+  const arcade = createArcade(icon);
   const coin = `<svg aria-hidden="true" class="coin" viewBox="0 0 24 24"><circle cx="12" cy="12" r="11" fill="#ffcb54"/><circle cx="12" cy="12" r="8.7" stroke="#bb7419" fill="none"/><path fill="#91500c" d="m12 5 2 4.3 4.7.6-3.5 3.4.9 4.7-4.1-2.3L7.9 18l.9-4.7-3.5-3.4 4.7-.6Z"/></svg>`;
   const points = (n, plus=false) => `<span class="points">${coin}${plus ? '+' : ''}${n} ${n === 1 ? 'pt' : 'pts'}</span>`;
   const page = () => Object.hasOwn(pages, location.hash.slice(1)) ? location.hash.slice(1) : 'missions';
@@ -340,7 +341,7 @@
   function render() {
     header();
     document.title = 'SpyHQ · ' + (page() === 'missions' ? 'Mission Control' : pages[page()][0]);
-    ({missions, intel, shop})[page()]();
+    ({missions, games:arcade.render, intel, shop})[page()]();
   }
 
   function commit(message) {
