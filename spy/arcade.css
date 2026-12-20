@@ -121,9 +121,9 @@
   .instructions .switch button {font-size:12px;padding:7px 11px}
 }
 @media (max-width:660px) and (orientation:portrait) {
-  .stage:has(.game-overlay:not([hidden])) {display:grid;aspect-ratio:auto}
-  .stage:has(.game-overlay:not([hidden])) .game-overlay {position:relative;padding:12px 8px}
-  .stage:has(.game-overlay:not([hidden])) .instructions {width:100%;padding:8px 12px;border:0;background:none;box-shadow:none}
+  #arcade:not(.touch) .stage:has(.game-overlay:not([hidden])) {display:grid;aspect-ratio:auto}
+  #arcade:not(.touch) .stage:has(.game-overlay:not([hidden])) .game-overlay {position:relative;padding:12px 8px}
+  #arcade:not(.touch) .stage:has(.game-overlay:not([hidden])) .instructions {width:100%;padding:8px 12px;border:0;background:none;box-shadow:none}
   .instructions p {font-size:14px}
   .game-actions button {min-height:42px}
   .game-controls {min-height:64px}
@@ -156,22 +156,46 @@
   .match-score {position:static;transform:none}
 }
 
-/* Put the touch pads on opposite edges of the same playing field. */
+.second-view,.second-score {display:none}
+.game-tools button[aria-pressed=true] {color:var(--green);background:#163f3d}
+
+/* The two views share one frame. Leave room for the pads and the menu
+   first, then fit equally sized 2:1 fields above and below the middle. */
 #arcade.touch[open] {
   --pad:clamp(128px,18dvh,152px);
-  --bar:48px;
-  --field-height:calc(100dvh - 2 * var(--pad) - var(--bar) - 2px - env(safe-area-inset-top,0px) - env(safe-area-inset-bottom,0px));
-  display:grid;grid-template-columns:minmax(0,1fr);grid-template-rows:1fr var(--bar) auto 1fr;
-  grid-template-areas:"far" "toolbar" "field" "near";
-  width:min(1040px,100vw);height:min(100dvh,1000px);
+  --view:minmax(0,min(50vw,520px));
+  display:grid;grid-template-columns:minmax(0,1fr);
+  grid-template-rows:minmax(var(--pad),1fr) var(--view) auto auto var(--view) minmax(var(--pad),1fr);
+  grid-template-areas:"far" "second" "toolbar" "menu" "first" "near";
+  width:min(1040px,100vw);height:100vh;height:100dvh;
   padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);
+  border:0;border-radius:0;
 }
-.touch .game-controls {display:contents}
-.touch .match-bar {grid-area:toolbar;height:100%;width:100%;background:#101c2d}
-.touch .stage {
-  grid-area:field;justify-self:center;
-  width:min(100%,calc(var(--field-height) * 2))
+.touch .game-controls,.touch .stage {display:contents}
+.touch canvas {
+  width:100%;height:100%;min-width:0;min-height:0;object-fit:contain;
+  background:#070f1d;touch-action:none;grid-area:first
 }
+.touch .second-view {display:block;grid-area:second;transform:rotate(180deg)}
+.touch .game-overlay {grid-area:menu;position:static;background:#0b1424}
+.touch .instructions {width:min(520px,100%);border:0;background:none;box-shadow:none;padding:12px}
+.touch .instructions h3 {font-size:28px}
+.touch .instructions p {font-size:14px;margin:8px 0 4px}
+.touch .instructions .switch,.touch .game-actions {margin-top:9px}
+.touch #match-title {display:none}
+.touch .match-bar {grid-area:toolbar;width:100%;height:44px;background:#101c2d}
+.touch .match-score {position:static;transform:none}
+.touch.playing .match-bar {
+  display:grid;grid-template-columns:1fr auto 1fr;grid-template-rows:1fr 1fr;
+  gap:0;height:56px;padding:0 4px
+}
+.touch.playing .match-score {grid-column:2;grid-row:2}
+.touch.playing .second-score {display:flex;transform:rotate(180deg);grid-row:1}
+.touch.playing .game-tools {display:contents}
+.touch.playing .game-tools button {grid-row:1 / 3;height:42px;width:42px;padding:0}
+.touch.playing [data-tool=pause] {grid-column:1;justify-self:center}
+.touch.playing [data-tool=sound] {grid-column:3;justify-self:start}
+.touch.playing [data-tool=exit] {grid-column:3;justify-self:end}
 .touch .controller {
   --size:clamp(44px,min(14vw,8dvh),64px);
   --gap:clamp(5px,1.7vw,10px);
@@ -207,30 +231,66 @@
   .layout-all .pad-right {grid-row:1 / 3;grid-column:4}
 }
 @media (max-height:679px) {
-  #arcade.touch[open] {--pad:clamp(58px,12dvh,78px);--bar:42px}
+  #arcade.touch[open] {--pad:clamp(58px,12dvh,78px)}
   .touch .controller {--size:clamp(44px,min(13.8vw,11dvh),58px)}
   .layout-all .pad-left {grid-column:2}
   .layout-all .pad-right {grid-column:5}
-}
-@media (max-width:660px) {
-  #arcade.touch[open] {--bar:42px}
-}
-@media (max-width:660px) and (orientation:portrait) {
-  /* Shrink just the preview when the menu needs room between the pads. */
-  .touch .stage:has(.game-overlay:not([hidden])) {
-    max-height:var(--field-height);grid-template-rows:minmax(0,1fr) auto
-  }
-  .touch .stage:has(.game-overlay:not([hidden])) canvas {min-height:0;object-fit:contain}
-}
-@media (max-height:340px) and (orientation:landscape) {
-  .touch .stage:has(.game-overlay:not([hidden])) {width:min(100%,440px);height:var(--field-height)}
-  .touch .stage:has(.game-overlay:not([hidden])) canvas {object-fit:cover}
-  .touch .instructions {width:98%;padding:3px 8px}
-  .touch .instructions p {margin:3px auto}
-  .touch .game-actions {margin-top:4px}
 }
 @media (max-width:360px) {
   .touch .controller {--gap:4px}
   .touch .controller b {margin-right:0}
   .controller button.pad-action,.layout-jump button.pad-up {font-size:13px}
+}
+
+@media (max-height:679px) {
+  .touch .instructions {padding:6px 10px}
+  .touch .instructions h3 {font-size:23px}
+  .touch .instructions p {font-size:12px;line-height:1.35;margin:6px auto}
+  .touch .instructions .switch,.touch .game-actions {margin-top:6px}
+  .touch .instructions .switch button {font-size:12px;padding:6px 12px}
+  .touch .game-actions button {min-height:36px}
+}
+@media (max-height:440px) and (orientation:landscape) {
+  #arcade.touch:not(.playing) {--view:0px;--pad:52px}
+  .touch .instructions {padding:3px 8px}
+  .touch .instructions small {display:none}
+  .touch .game-actions {margin-top:3px}
+}
+@media (max-width:385px) {
+  .touch.playing .game-tools button {width:35px}
+  .touch.playing .match-score b {min-width:48px}
+}
+
+/* In landscape, put thumbs beside each field to make room for larger views. */
+@media (orientation:landscape) and (min-width:560px) {
+  #arcade.touch.playing {
+    --side:clamp(148px,22vw,228px);
+    grid-template-areas:"second" "toolbar" "first";
+    grid-template-rows:minmax(0,1fr) auto minmax(0,1fr)
+  }
+  .touch.playing canvas {
+    width:calc(100% - 2 * var(--side));justify-self:center;z-index:1;pointer-events:none
+  }
+  .touch.playing .controller {
+    --size:clamp(44px,min(6.5vw,18dvh),64px);--gap:4px;
+    grid-template-columns:repeat(3,var(--size)) 1fr repeat(3,var(--size));
+    grid-template-rows:repeat(2,var(--size));
+    padding-inline:calc((var(--side) - 3 * var(--size) - 2 * var(--gap)) / 2);
+    justify-items:center
+  }
+  .touch.playing .controller.team0 {grid-area:first}
+  .touch.playing .controller.team1 {grid-area:second}
+  .touch.playing .controller b {grid-area:1 / 5 / 3 / 6;margin:0}
+  .touch.playing .controller button {margin:0}
+  .touch.playing .pad-left {grid-area:1 / 1 / 3 / 2}
+  .touch.playing .pad-right {grid-area:1 / 3 / 3 / 4}
+  .touch.playing .pad-up {grid-area:1 / 2}
+  .touch.playing .pad-down {grid-area:2 / 2}
+  .touch.playing .pad-action {grid-area:1 / 6 / 3 / 8;width:100%}
+  .touch.playing :is(.layout-side,.layout-jump) .pad-left {grid-column:1 / 3}
+  .touch.playing :is(.layout-side,.layout-jump) .pad-right {grid-column:2 / 4}
+  .touch.playing .layout-jump .pad-up {grid-area:1 / 6 / 2 / 8;width:100%}
+  .touch.playing .layout-jump .pad-action {grid-row:2}
+  .touch.playing :is(.layout-all:not(:has(.pad-action)),.layout-solo) b {grid-column:5 / 8}
+  .touch.playing .layout-solo button.pad-action {grid-column:1 / 4;height:100%}
 }
