@@ -1,14 +1,12 @@
-(() => {
+SpyVault.start((state, saveState, protectedSave) => {
   'use strict';
   const $ = selector => document.querySelector(selector);
   const main = $('main');
   const dialog = $('dialog');
-  const key = 'spyhq.1';
   const pages = { missions:['Missions','crosshair'], games:['Games','gamepad-2'], intel:['Intel Vault','folder-closed'], shop:['Spy Shop','gift'] };
   const categories = ['Clue', 'Code', 'Plan', 'Report', 'Other'];
   const types = {key:'Heist', signal:'Showdown', gate:'Patrol', nightfall:'HQ'};
   const jobIcons = ['megaphone', 'zap', 'eye'];
-  let state = Game.initial();
   let board = 'available';
   let query = '';
   let preview;
@@ -24,18 +22,8 @@
   const points = (n, plus=false) => `<span class="points">${coin}${plus ? '+' : ''}${n} ${n === 1 ? 'pt' : 'pts'}</span>`;
   const page = () => Object.hasOwn(pages, location.hash.slice(1)) ? location.hash.slice(1) : 'missions';
 
-  function load() {
-    try {
-      const stored = localStorage.getItem(key);
-      if (stored) state = JSON.parse(stored);
-    } catch { $('#storage-warning').hidden = false; }
-  }
-
   function save() {
-    try {
-      localStorage.setItem(key, JSON.stringify(state));
-      $('#storage-warning').hidden = true;
-    } catch { $('#storage-warning').hidden = false; }
+    saveState(state);
   }
 
   function toast(text) {
@@ -161,7 +149,7 @@
   function crewForm() {
     modal('Your Agents', `
       <p>Choose a codename for each player. Jobs rotate after every mission.</p>
-      <form data-form="crew">
+      <form autocomplete="off" data-form="crew">
         ${state.agents.map((name,i) => `<label class="agent-field">${avatar(i)}
           <input aria-label="Agent ${i+1}" name="agent" required pattern=".*\\S.*" maxlength="18" value="${escape(name)}"></label>`).join('')}
         ${footer('Save Agents')}
@@ -172,7 +160,7 @@
 
   function missionForm(custom) {
     const m = custom || {title:'',objective:'',art:'key',id:''};
-    modal(custom ? 'Edit Mission' : 'Create Mission', `<form data-form="mission" data-id="${m.id}">
+    modal(custom ? 'Edit Mission' : 'Create Mission', `<form autocomplete="off" data-form="mission" data-id="${m.id}">
       <label>Mission name<input autofocus name="title" required maxlength="44" placeholder="Operation Sock Swap" value="${escape(m.title)}"></label>
       <label>Objective<textarea name="objective" required rows="3" maxlength="400" placeholder="What should your team do?">${escape(m.objective)}</textarea></label>
       <fieldset><legend>Cover art</legend><div class="covers">
@@ -213,14 +201,14 @@
           <span class="members">${teamNames(m,j)}</span>
         </label>`).join('')}</div>
       ${past ? '' : `<p class="hint">${safePlay}</p>`}
-      ${active ? `<textarea aria-label="Mission intel" id="report" maxlength="3000" rows="2" placeholder="Optional intel to save in the vault…">${escape(m.report || '')}</textarea>` : ''}
+      ${active ? `<textarea aria-label="Mission intel" id="report" autocomplete="off" maxlength="3000" rows="2" placeholder="Optional intel to save in the vault…">${escape(m.report || '')}</textarea>` : ''}
       ${buttons}`, icon(past ? 'circle-check' : 'radio') + label, 'briefing');
   }
 
   function jobForm() {
     const m = state.active;
     modal('Assign Jobs', `<p>Pick one or more agents for each job.</p>
-      <form data-form="jobs">
+      <form autocomplete="off" data-form="jobs">
         ${Game.jobs.map((job,j) => `<fieldset><legend>${job}</legend><div class="job-choice">
           ${state.agents.map((name,i) => `<label><input type="checkbox" name="job${j}" value="${i}" ${m.team[j].includes(i) ? 'checked' : ''}>${escape(name)}</label>`).join('')}
         </div></fieldset>`).join('')}
@@ -265,19 +253,19 @@
 
   function intel() {
     main.innerHTML = heading('Intel Vault','new-note','Add Intel') + `
-      <div class="tools"><label class="search">${icon('search',18)}<input id="search" type="search" aria-label="Search intel" placeholder="Search intel…" value="${escape(query)}"></label>
-      <small>Files and progress are saved in this browser only.</small></div>
+      <div class="tools"><label class="search">${icon('search',18)}<input id="search" autocomplete="off" type="search" aria-label="Search intel" placeholder="Search intel…" value="${escape(query)}"></label>
+      <small>${protectedSave ? 'Lock your save before sharing this device.' : 'Guest notes disappear when you reload.'}</small></div>
       <div id="files"></div>`;
     notes();
   }
 
   function noteForm(note) {
     const n = note || {id:'',title:'',category:'Clue',body:''};
-    modal(note ? 'Edit Intel' : 'Add Intel', `<form data-form="note" data-id="${n.id}">
+    modal(note ? 'Edit Intel' : 'Add Intel', `<form autocomplete="off" data-form="note" data-id="${n.id}">
       <label>Title<input name="title" maxlength="80" required autofocus placeholder="Name this file" value="${escape(n.title)}"></label>
       <label>Category<select name="category">${categories.map(c => `<option ${n.category === c ? 'selected' : ''}>${c}</option>`).join('')}</select></label>
       <label>Notes<textarea name="body" rows="7" maxlength="10000" placeholder="Record your clues, codes or plans…" required>${escape(n.body)}</textarea></label>
-      <small>Keep private details out of the game. Anyone using this browser can read these files.</small>
+      <small>Keep private details out of the game. Anyone playing in this session can read these notes.</small>
       ${footer('Save Intel','',note ? `<button type="button" class="plain danger" data-action="remove-note" data-id="${n.id}">${icon('trash-2',17)} Delete</button>` : '')}
     </form>`, icon('folder-closed')+' Intel Vault');
   }
@@ -495,15 +483,5 @@
     render();
     window.scrollTo(0,0);
   });
-  window.addEventListener('storage', event => {
-    if (event.key !== key) return;
-    const editing = dialog.querySelector('form[data-form="note"], form[data-form="mission"], form[data-form="crew"]');
-    load();
-    if (!editing) dialog.close();
-    render();
-    Soundtrack.setVolume(state.volume);
-    toast('Progress updated in another tab');
-  });
-  load();
   render();
-})();
+});

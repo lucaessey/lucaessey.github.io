@@ -7,7 +7,7 @@
   <title>SpyHQ · Mission Control</title>
   <link rel="icon" href="assets/spy.svg" type="image/svg+xml">
   <link rel="preload" href="assets/nightfall.webp" as="image">
-  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="style.css?v=privacy-1">
   <link rel="stylesheet" href="arcade.css?v=split-1">
   <script defer src="assets/icons.js?v=arcade-1"></script>
   <script defer src="game.js?v=house-1"></script>
@@ -15,9 +15,28 @@
   <script defer src="arena.js"></script>
   <script defer src="arena-view.js"></script>
   <script defer src="arcade.js?v=split-1"></script>
-  <script defer src="app.js?v=arcade-1"></script>
+  <script defer src="vault.js?v=privacy-1"></script>
+  <script defer src="app.js?v=privacy-1"></script>
 </head>
-<body>
+<body class="locked">
+  <section id="vault-gate" aria-labelledby="vault-title">
+    <div class="vault-card">
+      <img src="assets/spy.svg" width="58" height="58" alt="">
+      <h1 id="vault-title">Save your SpyHQ team</h1>
+      <p id="vault-info">Choose a team passphrase to encrypt missions, names and notes on this device. Keep it safe. There is no recovery option.</p>
+      <form id="vault-form">
+        <label>Team passphrase
+          <input id="vault-password" type="password" autocomplete="new-password" minlength="12" maxlength="256" required placeholder="At least 12 characters">
+        </label>
+        <label id="vault-repeat">Repeat passphrase
+          <input id="vault-confirm" type="password" autocomplete="new-password" minlength="12" maxlength="256" required>
+        </label>
+        <p id="vault-error" role="status"></p>
+        <button class="primary" id="vault-submit">Protect and play</button>
+      </form>
+      <button class="secondary" id="vault-guest">Play without saving</button>
+    </div>
+  </section>
   <header>
     <div class="container header-inner">
       <a class="logo" href="#missions" aria-label="SpyHQ home">
@@ -28,6 +47,7 @@
       <div class="controls"></div>
     </div>
   </header>
+  <div class="container vault-bar"><span id="vault-status"></span><button id="vault-lock">Lock</button></div>
   <main class="container"></main>
   <div class="container" id="storage-warning" role="alert" hidden>
     Your browser couldn't save changes. Keep this tab open to keep playing.
