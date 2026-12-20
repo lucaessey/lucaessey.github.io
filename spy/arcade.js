@@ -1,10 +1,23 @@
-// Touch directions are named from the seat facing the pad. Soccer's up key
-// triggers a jump, which stays the same action from either side.
-function arcadeTouchInput(player, move, name) {
-  if (player===0 || name==='action' || (move==='jump' && name==='up')) return name;
-  return {left:'right',right:'left',up:'down',down:'up'}[name];
+// Some Android browsers report a fine pointer, even with a touchscreen.
+function prefersArcadeTouch(device, mediaMatch, pointerType) {
+  return mediaMatch || pointerType==='touch' || pointerType==='pen' ||
+    device.maxTouchPoints>0 || device.userAgentData?.mobile===true ||
+    /Android|iPhone|iPad|iPod/i.test(device.userAgent);
 }
-if(typeof module!=='undefined') module.exports=arcadeTouchInput;
+
+// Each player's view and pad rotate together, so both share the same game axes.
+const arcadeKeys = [
+  {left:'KeyA',right:'KeyD',up:'KeyW',down:'KeyS',action:'KeyF'},
+  {left:'ArrowLeft',right:'ArrowRight',up:'ArrowUp',down:'ArrowDown',action:'Enter'}
+];
+function arcadeButtons(game, player) {
+  const dirs={side:['left','right'],jump:['left','up','right'],all:['up','left','down','right'],vertical:['up','down']}[game.move] || [];
+  return (game.button ? [...dirs,'action'] : dirs).map(name=>({
+    name,code:arcadeKeys[player][name],
+    label:name==='action'?game.button:game.move==='jump' && name==='up'?'Jump':name
+  }));
+}
+if(typeof module!=='undefined') module.exports={prefersArcadeTouch,arcadeButtons};
 
 // The arcade runs in its own dialog. Missions and the points balance stay independent.
 function createArcade(icon) {
@@ -14,14 +27,12 @@ function createArcade(icon) {
   arena.setAttribute('aria-labelledby','match-title');
   document.body.append(arena);
   const find=selector=>arena.querySelector(selector);
-  const keyboard = [
-    {left:'KeyA',right:'KeyD',up:'KeyW',down:'KeyS',action:'KeyF'},
-    {left:'ArrowLeft',right:'ArrowRight',up:'ArrowUp',down:'ArrowDown',action:'Enter'}
-  ];
-  const codes=keyboard.flatMap(map=>Object.values(map));
+  const mobile=matchMedia('(any-pointer: coarse), (max-width: 760px), (max-height: 540px) and (max-width: 980px)');
+  const codes=arcadeKeys.flatMap(map=>Object.values(map));
   const pressed=new Set(), taps=new Set(), pointers=new Map();
   let filter='All games', mode, state, draw, frame, last, remainder, countdown, phase;
-  let touch=matchMedia('(any-pointer: coarse)').matches, muted=false, context;
+  let touch, manualControls, muted=false, context;
+  let scoreboards, copyView;
 
   function render() {
     const library=Object.entries(games).filter(([key])=>key!=='race');
@@ -49,7 +60,20 @@ function createArcade(icon) {
       document.querySelector('[data-filter][aria-pressed="true"]').focus({preventScroll:true});
     }
     const card=event.target.closest('[data-game]');
-    if(card) open(card.dataset.game);
+    if(card) {
+      manualControls=false;
+      touch=prefersArcadeTouch(navigator,mobile.matches,event.pointerType);
+      open(card.dataset.game);
+    }
+  });
+
+  // Recheck when a browser attaches a touchscreen or resizes a running game.
+  mobile.addEventListener?.('change',()=>{
+    if(arena.open && !manualControls && !touch && mobile.matches) {
+      clearInput();
+      touch=true;
+      controllers();
+    }
   });
 
   function audio() {
@@ -88,21 +112,17 @@ function createArcade(icon) {
     find('.game-tools').innerHTML=`
       ${phase==='playing' ? tool('pause','Pause game','pause'):''}
       ${tool('sound',muted?'Unmute effects':'Mute effects',muted?'volume-x':'volume-2')}
-      <button data-tool="controls" aria-label="Switch to ${touch?'keyboard':'touch'} controls">${touch?'Keyboard':'Touch'}</button>
+      ${touch && phase==='playing' ? '' : `<button data-tool="controls" aria-pressed="${touch}"
+        aria-label="Switch to ${touch?'keyboard':'touch'} controls">Touch</button>`}
       ${tool('exit','Close game','x')}`;
   }
   const names={left:'←',right:'→',up:'↑',down:'↓'};
   function controller(i) {
     const g=games[mode];
-    const dirs={side:['left','right'],jump:['left','up','right'],all:['up','left','down','right'],vertical:['up','down']}[g.move] || [];
-    const list=g.button ? [...dirs,'action'] : dirs;
-    const controls=list.map(name=>{
+    const controls=arcadeButtons(g,i).map(({name,code,label})=>{
       if (touch) {
-        const input=arcadeTouchInput(i,g.move,name);
-        const label=name==='action'?g.button:g.move==='jump' && name==='up'?'Jump':name;
-        return `<button tabindex="-1" data-input="${keyboard[i][input]}" class="pad-${name}" aria-label="P${i+1} ${label}">${names[label] || label}</button>`;
+        return `<button tabindex="-1" data-input="${code}" class="pad-${name}" aria-label="P${i+1} ${label}">${names[label] || label}</button>`;
       }
-      const code=keyboard[i][name];
       const key=code.replace('Key','').replace('ArrowLeft','←').replace('ArrowRight','→').replace('ArrowDown','↓').replace('ArrowUp','↑');
       return `<kbd>${key}</kbd>${name==='action'?`<span>${g.button}</span>`:''}`;
     }).join('');
@@ -112,6 +132,7 @@ function createArcade(icon) {
   function controllers() {
     arena.classList.toggle('touch',touch);
     find('.game-controls').innerHTML=controller(0)+controller(1);
+    if(touch) copyView();
     tools();
   }
 
@@ -122,6 +143,7 @@ function createArcade(icon) {
     state=Arena.create(key);
     const g=games[mode];
     arena.innerHTML=`
+      <canvas class="second-view" aria-label="Player 2 view of ${g.title}"></canvas>
       <div class="match-bar">
         <h2 id="match-title">${g.title}</h2>
         <div class="match-score">
@@ -136,7 +158,24 @@ function createArcade(icon) {
         <div class="game-overlay"></div>
       </div>
       <div class="game-controls"></div>`;
-    draw=makeArenaView(find('canvas'),key);
+    const field=find('.stage canvas'), opposite=find('.second-view');
+    draw=makeArenaView(field,key);
+    // Copy the finished frame, including countdowns and effects. Only one
+    // simulation, animation loop and audio track run for the two screens.
+    let copy;
+    copyView=()=>{
+      if(!copy) {
+        opposite.width=field.width;
+        opposite.height=field.height;
+        copy=opposite.getContext('2d');
+      }
+      copy.drawImage(field,0,0);
+    };
+    const score=find('.match-score'), otherScore=score.cloneNode(true);
+    otherScore.classList.add('second-score');
+    otherScore.setAttribute('aria-hidden','true');
+    score.before(otherScore);
+    scoreboards=[score,otherScore].map(bar=>({marks:bar.querySelectorAll('span'),middle:bar.querySelector('b')}));
     draw(state);
     controllers();
     scores();
@@ -145,20 +184,21 @@ function createArcade(icon) {
   }
   function scores() {
     const g=games[mode];
-    const marks=find('.match-score').querySelectorAll('span');
-    state.score.forEach((value,i)=>{
-      const next=mode==='race'?value+'%':mode==='tag'?value.toFixed(1)+'s':String(value);
-      if(marks[i].textContent!==next)marks[i].textContent=next;
-    });
-    const middle=find('.match-score b');
-    const next=g.seconds ? Math.max(0,Math.ceil(g.seconds-state.time))+'s' : g.target?'First to '+g.target:'6000 m';
-    if(middle.textContent!==next)middle.textContent=next;
+    const label=g.seconds ? Math.max(0,Math.ceil(g.seconds-state.time))+'s' : g.target?'First to '+g.target:'6000 m';
+    const values=state.score.map(value=>mode==='race'?value+'%':mode==='tag'?value.toFixed(1)+'s':String(value));
+    for(const {marks,middle} of scoreboards) {
+      values.forEach((value,i)=>{
+        if(marks[i].textContent!==value)marks[i].textContent=value;
+      });
+      if(middle.textContent!==label)middle.textContent=label;
+    }
   }
 
   function menu(next) {
     cancelAnimationFrame(frame);
     clearInput();
     phase=next;
+    arena.classList.remove('playing');
     const g=games[mode];
     const over=phase==='over', paused=phase==='paused';
     const modes=mode==='ship'||mode==='race';
@@ -185,6 +225,7 @@ function createArcade(icon) {
     audio();
     countdown=mode==='reflex'?0:phase==='paused'&&!restart?1:2;
     phase='playing';
+    arena.classList.add('playing');
     clearInput();
     find('.game-overlay').hidden=true;
     tools();
@@ -208,13 +249,14 @@ function createArcade(icon) {
         countdown-=Arena.dt;
         if(countdown<=0)beep('go');
       } else {
-        Arena.step(state,keyboard.map(read));
+        Arena.step(state,arcadeKeys.map(read));
         beep(state.sound);
         if(state.winner!==null)break;
       }
       taps.clear();
     }
     draw(state,countdown);
+    if(touch) copyView();
     scores();
     if(state.winner!==null)menu('over');
     else frame=requestAnimationFrame(loop);
@@ -285,7 +327,7 @@ function createArcade(icon) {
       case 'pause':menu('paused');break;
       case 'exit':arena.close();break;
       case 'sound':muted=!muted;if(!muted)audio();tools();break;
-      case 'controls':clearInput();touch=!touch;controllers();break;
+      case 'controls':clearInput();manualControls=true;touch=!touch;controllers();break;
       case 'ship':case 'race':open(action);break;
     }
   });
@@ -300,7 +342,7 @@ function createArcade(icon) {
   arena.addEventListener('close',()=>{
     if (arena.open) return;
     cancelAnimationFrame(frame);clearInput();phase=null;
-    state=draw=null;
+    state=draw=copyView=scoreboards=null;
     arena.replaceChildren();
   });
   window.addEventListener('hashchange',()=>arena.close());
