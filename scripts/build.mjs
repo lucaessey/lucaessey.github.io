@@ -1,3 +1,4 @@
+import { hash } from 'node:crypto';
 import { readFile, writeFile, mkdir, cp, access } from 'node:fs/promises';
 import { fileURLToPath } from 'node:url';
 import path from 'node:path';
@@ -44,7 +45,16 @@ const cards = config.projects.map(item => {
   </a>`;
 }).join('\n');
 const template = await readFile(path.join(root, 'src', 'index.html'), 'utf8');
-const values = { DOMAIN: siteUrl.hostname, CARDS: cards };
+// A cached launcher script must match the controls in the current HTML.
+async function assetUrl(name) {
+  const source = await readFile(path.join(root, 'src', name));
+  return `/${name}?v=${hash('sha256', source).slice(0, 12)}`;
+}
+const values = {
+  DOMAIN: siteUrl.hostname, CARDS: cards,
+  STYLES_URL: await assetUrl('styles.css'),
+  SCRIPT_URL: await assetUrl('app.js')
+};
 const html = template.replace(/\{\{([A-Z_]+)\}\}/g, (_, key) => {
   if (!(key in values)) throw Error(`Unknown template token: ${key}`);
   return values[key];
