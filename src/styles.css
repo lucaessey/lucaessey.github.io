@@ -73,7 +73,7 @@ h1, p { margin: 0; }
   background: var(--paper);
 }
 
-#theme-toggle {
+.corner-button {
   position: absolute;
   inset: 0 0 auto auto;
   display: grid;
@@ -87,10 +87,49 @@ h1, p { margin: 0; }
   outline-offset: -5px;
 }
 
-#theme-toggle svg { width: 18px; height: 18px; }
-#theme-toggle:hover svg { transform: scale(1.12); }
+.corner-button svg { width: 18px; height: 18px; }
+.corner-button:hover svg { transform: scale(1.12); }
+#search-toggle { right: 36px; }
 :root:not([data-theme="dark"]) .sun, [data-theme="dark"] .moon { display: none; }
-[data-theme="dark"] #theme-toggle { color: var(--sun); }
+[data-theme="dark"] .corner-button { color: var(--sun); }
+
+#search {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  max-width: 520px;
+  margin: 0 auto 24px;
+}
+
+#search-input, #close-search {
+  min-height: 44px;
+  border: 2px solid var(--ink);
+  border-radius: 10px;
+  color: var(--ink);
+}
+
+#search-input {
+  flex: 1;
+  min-width: 0;
+  padding: 8px 12px;
+  font: 1rem/1.25 "Segoe UI", sans-serif;
+  background: var(--paper);
+  box-shadow: inset 0 3px #261e3320;
+}
+
+#search-input::placeholder { color: #685f73; }
+[data-theme="dark"] #search-input { background: #302944; color: var(--paper); border-color: #968ab4; }
+[data-theme="dark"] #search-input::placeholder { color: #d0c7e4; }
+
+#close-search {
+  padding: 0 16px;
+  font: 24px/1 var(--display);
+  background: var(--paper);
+  box-shadow: inset 0 -3px #d8c5ab, 0 2px var(--ink);
+}
+
+[data-theme="dark"] #close-search { background: var(--sun); box-shadow: inset 0 -3px #dfa124, 0 2px var(--ink); }
+#close-search:active { transform: translateY(2px); }
 
 /* The brand and switches share one row, leaving the rest of the screen for covers. */
 .site-header, .brand, .filters, [role="tab"] {
@@ -101,7 +140,7 @@ h1, p { margin: 0; }
 .site-header {
   justify-content: space-between;
   gap: 18px;
-  padding-block: clamp(22px, 2.4vw, 42px) clamp(25px, 2.6vw, 46px);
+  padding-block: clamp(40px, 2.4vw, 42px) clamp(25px, 2.6vw, 46px);
 }
 
 .brand {
@@ -223,6 +262,16 @@ h1, p { margin: 0; }
 
 #empty-state { text-align: center; padding: 4rem 0; }
 
+/* Keep short result sets centered without reserving empty featured cells. */
+.game-grid.searching {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  max-width: none;
+}
+
+.searching .game-card { width: min(220px, (100% - var(--gap)) / 2); }
+
 @media (hover: hover) and (prefers-reduced-motion: no-preference) {
   .game-card:hover, [role="tab"][aria-selected="false"]:hover, .button:hover {
     transform: translateY(-4px);
@@ -271,7 +320,6 @@ details p { margin-top: .5rem; font: 1rem/1.5 "Segoe UI", sans-serif; }
 }
 
 @media (760px < width <= 960px) {
-  .site-header { padding-right: 20px; }
   /* One large cover fills the five-column layout with the full collection. */
   .game-grid:not([data-filter="game"]) .featured ~ .featured { grid-area: auto; }
 }
