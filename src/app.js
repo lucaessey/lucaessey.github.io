@@ -42,3 +42,24 @@ tabs.forEach((tab, index) => {
 panel.setAttribute('role', 'tabpanel');
 selectTab(tabs[0]);
 tablist.hidden = false;
+
+const themeToggle = document.querySelector('#theme-toggle');
+const root = document.documentElement;
+
+function updateThemeButton() {
+  const next = root.dataset.theme === 'dark' ? 'light' : 'dark';
+  themeToggle.title = `Switch to ${next} mode`;
+  themeToggle.setAttribute('aria-label', themeToggle.title);
+  document.querySelector('meta[name="theme-color"]').content =
+    getComputedStyle(root).getPropertyValue('--backdrop').trim();
+}
+
+themeToggle.addEventListener('click', () => {
+  root.dataset.theme = root.dataset.theme === 'dark' ? 'light' : 'dark';
+  updateThemeButton();
+  try {
+    localStorage.setItem('dfp-theme', root.dataset.theme);
+  } catch { /* Keep the selected theme for this page when storage is blocked. */ }
+});
+updateThemeButton();
+themeToggle.hidden = false;

@@ -10,10 +10,27 @@
   --ink: #261e33;
   --paper: #fff9e5;
   --sun: #ffcf47;
+  --backdrop: var(--sun);
+  --dot: #c57c1740;
+  --text: var(--ink);
+  --focus: #4624c5;
+  --frame: linear-gradient(#fffef5 10%, #fff6dc 78%, #d3bda7);
+  --shadow: #bc741a80;
   --gap: clamp(14px, 1.5vw, 25px);
   --edge: clamp(2px, .23vw, 4px);
   --depth: clamp(3px, .32vw, 6px);
   --display: "Jersey 10", Impact, "Arial Narrow", sans-serif;
+}
+
+:root[data-theme="dark"] {
+  color-scheme: dark;
+  --backdrop: #18152b;
+  --dot: #9585ce26;
+  --text: var(--paper);
+  --focus: var(--sun);
+  --ink: #0c091b;
+  --frame: linear-gradient(#a39abe, #675e8a 78%, #484165);
+  --shadow: #09071870;
 }
 
 html { scrollbar-gutter: stable; }
@@ -25,8 +42,8 @@ body {
   flex-direction: column;
   min-height: 100svh;
   margin: 0;
-  color: var(--ink);
-  background: radial-gradient(#c57c1740 1.15px, transparent 1.35px) 0 0 / 9px 9px, var(--sun);
+  color: var(--text);
+  background: radial-gradient(var(--dot) 1.15px, transparent 1.35px) 0 0 / 9px 9px, var(--backdrop);
   font: 1rem/1.55 "Segoe UI", sans-serif;
 }
 
@@ -35,7 +52,7 @@ button, summary { cursor: pointer; }
 a, button, summary { touch-action: manipulation; }
 svg { fill: currentColor; width: 1em; height: 1em; }
 h1, p { margin: 0; }
-:focus-visible { outline: 3px solid #4624c5; outline-offset: 4px; }
+:focus-visible { outline: 3px solid var(--focus); outline-offset: 4px; }
 .wrap { width: min(92%, 1450px); margin-inline: auto; }
 
 .visually-hidden, .skip-link:not(:focus) {
@@ -52,8 +69,28 @@ h1, p { margin: 0; }
   inset: 12px auto auto 12px;
   z-index: 2;
   padding: 10px;
+  color: var(--ink);
   background: var(--paper);
 }
+
+#theme-toggle {
+  position: absolute;
+  inset: 0 0 auto auto;
+  display: grid;
+  place-items: center;
+  width: 36px;
+  height: 40px;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: var(--ink);
+  outline-offset: -5px;
+}
+
+#theme-toggle svg { width: 18px; height: 18px; }
+#theme-toggle:hover svg { transform: scale(1.12); }
+:root:not([data-theme="dark"]) .sun, [data-theme="dark"] .moon { display: none; }
+[data-theme="dark"] #theme-toggle { color: var(--sun); }
 
 /* The brand and switches share one row, leaving the rest of the screen for covers. */
 .site-header, .brand, .filters, [role="tab"] {
@@ -110,6 +147,20 @@ h1, p { margin: 0; }
 
 [aria-selected="true"] svg { color: var(--sun); }
 
+[data-theme="dark"] [role="tab"] {
+  --shade: #302944;
+  background: #443b62;
+  color: var(--paper);
+}
+
+[data-theme="dark"] [role="tab"][aria-selected="true"] {
+  background: var(--sun);
+  color: var(--ink);
+  box-shadow: inset 0 3px #ffe89d, 0 calc(var(--depth) - 2px) var(--ink);
+}
+
+[data-theme="dark"] [aria-selected="true"] svg { color: inherit; }
+
 /* Large covers take up exactly four cells, including the intervening gaps. */
 .game-grid {
   --columns: 6;
@@ -132,8 +183,8 @@ h1, p { margin: 0; }
   padding: clamp(4px, .42vw, 7px);
   border-radius: 18%;
   border: var(--edge) solid var(--ink);
-  background: linear-gradient(#fffef5 10%, #fff6dc 78%, #d3bda7);
-  box-shadow: 0 var(--depth) var(--ink), 0 calc(2 * var(--depth)) #bc741a80;
+  background: var(--frame);
+  box-shadow: 0 var(--depth) var(--ink), 0 calc(2 * var(--depth)) var(--shadow);
   transition: transform .15s ease-out;
 }
 
@@ -177,6 +228,7 @@ h1, p { margin: 0; }
     transform: translateY(-4px);
   }
   [role="tab"][aria-selected="false"]:hover { background-color: white; }
+  [data-theme="dark"] [role="tab"][aria-selected="false"]:hover { background-color: #584f79; }
 }
 
 .game-card:active, [role="tab"]:active { transform: translateY(3px); }
@@ -219,13 +271,14 @@ details p { margin-top: .5rem; font: 1rem/1.5 "Segoe UI", sans-serif; }
 }
 
 @media (760px < width <= 960px) {
+  .site-header { padding-right: 20px; }
   /* One large cover fills the five-column layout with the full collection. */
   .game-grid:not([data-filter="game"]) .featured ~ .featured { grid-area: auto; }
 }
 
 @media (max-width: 760px) {
   .site-header { flex-direction: column; gap: 14px; }
-  .brand { font-size: clamp(34px, 9.8vw, 53px); }
+  .brand { font-size: clamp(28px, 9.8vw, 53px); }
   .filters { width: min(100%, 420px); }
   [role="tab"] { flex: 1; padding-inline: 0; }
   .wrap { width: 92%; }

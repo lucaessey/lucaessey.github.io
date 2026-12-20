@@ -12,6 +12,12 @@
   <link rel="canonical" href="https://{{DOMAIN}}/">
   <link rel="icon" type="image/svg+xml" href="/assets/fries.svg">
   <link rel="preload" as="font" type="font/woff2" href="/assets/jersey-10.woff2" crossorigin>
+  <script>
+    // Restore an explicit dark preference before the first paint.
+    try {
+      if (localStorage.getItem('dfp-theme') === 'dark') document.documentElement.dataset.theme = 'dark';
+    } catch { /* Storage is optional. */ }
+  </script>
   <link rel="stylesheet" href="/styles.css">
   <script src="/app.js" defer></script>
   <title>Deep Fried Pixels — Small games. Extra crispy.</title>
@@ -25,6 +31,12 @@
         <span>Deep Fried <b>Pixels</b></span>
       </a>
     </h1>
+    <button type="button" id="theme-toggle" aria-label="Switch to dark mode" hidden>
+      <svg aria-hidden="true" viewBox="0 0 16 16" shape-rendering="crispEdges">
+        <path class="moon" d="M6 1h4v1H8v1H7v2H6v3h1v2h2v1h4v-1h2v2h-1v1h-1v1h-2v1H5v-1H3v-2H2v-2H1V6h1V4h1V3h1V2h2zM12 2h1v2h2v1h-2v2h-1V5h-2V4h2z"/>
+        <path class="sun" d="M7 0h2v3H7zM7 13h2v3H7zM0 7h3v2H0zM13 7h3v2h-3zM2 2h2v2H2zM12 2h2v2h-2zM2 12h2v2H2zM12 12h2v2h-2zM6 4h4v1h1v1h1v4h-1v1h-1v1H6v-1H5v-1H4V6h1V5h1z"/>
+      </svg>
+    </button>
     <div class="filters" role="tablist" aria-label="Filter the collection" hidden>
       <button type="button" id="all" data-filter="all" role="tab" aria-controls="collection" aria-selected="true">
         <svg aria-hidden="true" viewBox="0 0 16 16"><path d="M1 1h6v6H1zm8 0h6v6H9zM1 9h6v6H1zm8 0h6v6H9z"/></svg>
