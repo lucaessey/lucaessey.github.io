@@ -26,10 +26,12 @@ npm run build
 
 GitHub Pages uses **GitHub Actions**. Push reviewed changes to `main` to run **Publish Deep Fried Pixels**. It reads the active Pages URL, builds `dist/`, and deploys only that generated directory. After changing a custom domain in Pages settings, rerun the workflow so canonical metadata and the sitemap follow the new address.
 
-The existing `books/`, `cowbell/`, `friday/`, `logic-puzzle/`, `neon-pong/`, and `spudville/` directories are required build inputs and remain accessible at their existing paths. Keep their current published files when updating the landing page. See [preserved content](docs/preserved-content.md) and [artwork credits](docs/artwork.md).
+All directories listed in `projects.json` under `preserveDirectories` are required build inputs and remain accessible at their existing paths. Keep their current published files when updating the landing page. See [preserved content](docs/preserved-content.md) and [artwork credits](docs/artwork.md).
 
 The original homepage and repository README are retained in `deprecated/2026-10-04-original-homepage/`. That folder is not part of the deployed artifact. Keep retired files until cleanup is explicitly approved; see [AGENTS.md](AGENTS.md).
 
 ## Add another project
 
-Add a cover image to `assets/` and an entry to `projects.json`. The `slug` must match the published repository name or preserved directory exactly. Choose `type: "game"` or `type: "project"`, build, review, then commit and push. Existing game repositories continue their own independent deployments.
+The **All** tab includes every entry. The **Games** tab shows `type: "game"`, and **Useful** shows `type: "project"`. Use a square cover in `assets/`. Each tile links to `/<slug>/`, so match the published path exactly, including capitalization. Set `featured` to `true` for a large tile where space permits.
+
+Each entry in `projects.json` needs a title, slug, type, description, and image filename. Rebuild and restart the preview after editing the catalog. Keep `preserveDirectories` intact when syncing changes from the private backup.
