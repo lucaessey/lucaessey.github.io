@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="referrer" content="no-referrer">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; img-src 'self'; base-uri 'none'; form-action 'none'">
+  <title>Privacy &amp; terms · SkyDark</title>
+  <link rel="icon" href="/skydark/favicon.svg">
+  <style>
+    :root { color-scheme: light dark; --page: #f7f8fc; --card: #fff; --ink: #303446; --muted: #555d73; --line: #e4e5f0; --accent: #6246ae; }
+    @media(prefers-color-scheme:dark){ :root { --page: #181824; --card: #232333; --ink: #f6f4ff; --muted: #cbc7de; --line: #3c394d; --accent: #c7b5ff; } }
+    body { margin: 0; padding: 0 16px 56px; font: 1rem/1.6 system-ui,sans-serif; color: var(--ink); background: var(--page); }
+    header,main,footer { max-width: 46rem; margin: auto; }
+    header,header a,nav { display:flex; align-items:center; flex-wrap:wrap; gap:10px; }
+    header { padding: 22px 0; justify-content:space-between; }
+    header a { text-decoration:none; color:var(--ink); font-size:1.35rem; font-weight:750; }
+    h1,h2,h3 { letter-spacing:-.027em; line-height:1.2; margin:0 0 .6em; }
+    h1 { font-size:clamp(2rem,5vw,2.6rem); }
+    h2 { font-size:1.45rem; }
+    h3 { font-size:1.08rem; margin-top:1.5em; }
+    p { margin:.65em 0; color:var(--muted); }
+    a { color:var(--accent); text-underline-offset:.2em; }
+    nav a { padding:8px 0; margin-right:12px; font-weight:600; }
+    section { background:var(--card); padding:clamp(18px,4vw,32px); border:1px solid var(--line); border-radius:20px; margin:18px 0; scroll-margin-top:18px; }
+    small { font-size:.875rem; color:var(--muted); }
+    strong { color:var(--ink); }
+  </style>
+</head>
+<body>
+  <header><a href="/skydark/"><img alt="" src="/skydark/favicon.svg" width="36" height="36">SkyDark</a><small>Updated December 18, 2026</small></header>
+  <main>
+    <h1>Privacy &amp; terms</h1>
+    <nav aria-label="On this page"><a href="#privacy">Privacy policy</a><a href="#google">Google Calendar</a><a href="#terms">Terms of use</a></nav>
+    <section id="privacy">
+      <h2>SkyDark privacy policy</h2>
+      <p>SkyDark is a shared family calendar and household organizer. Your household includes the people who join it and the screens it pairs. Anyone who can see a paired display can see the plans on it.</p>
+      <h3>Accounts and household information</h3>
+      <p>SkyDark stores your username, name, linked profile, role, and the household content you add, such as events, birthdays, chores, rewards, meals, notes, drawings and timers. Members see shared content and can make changes according to their roles. Admins manage roles. A profile filter changes the view and does not restrict access.</p>
+      <p>The backend runs on Cloudflare Workers and stores records in Cloudflare D1. It checks sign-ins using password hashes and stores hashes for recovery codes, PINs and session credentials. The browser stores a session credential, display pairing when applicable, preferences and public app files. New recovery codes can remain temporarily in the browser until you acknowledge them.</p>
+      <h3>Devices and other services</h3>
+      <p>GitHub Pages serves the website. Hosting providers process connection information such as IP addresses and requested URLs. SkyDark uses request information to limit repeated sign-in attempts. If you enable chore alerts, SkyDark stores your push subscription and preferences. Your browser’s push service delivers alerts that may show chore names on your lock screen. Disable alerts on that device or sign out to stop them.</p>
+      <p>When you cast SkyDark, Google Cast and the chosen receiver handle the launch. Approve a pairing code only on a display you trust. Adults and Admins can disconnect displays in More.</p>
+    </section>
+    <section id="google">
+      <h2>Google Calendar</h2>
+      <p><strong>Connecting is optional.</strong> You sign in directly with Google. SkyDark never receives your Google password. You can keep using SkyDark without connecting a Google account.</p>
+      <h3>What SkyDark reads</h3>
+      <p>Google grants read-only access to your calendar list and events on calendars you can read. SkyDark reads calendar names and identifiers for the picker and requests events only for calendars you select. It uses event identifiers, dates, times, visibility, status, titles and optional locations to show plans, match duplicates and apply changes. SkyDark cannot edit Google events and does not upload your household calendar to Google.</p>
+      <h3>What your household sees</h3>
+      <p>Once you choose <strong>Share with household</strong>, current and future members and paired displays can see event titles and times under your linked profile. Locations appear only if enabled. Events marked private or confidential appear as “Busy” without a location. Descriptions, guests and meeting links are excluded. Check titles and locations for sensitive details before sharing.</p>
+      <h3>Storage and refresh</h3>
+      <p>Google returns a short-lived authorization code through the website. The backend exchanges it for tokens and keeps the access token in memory. D1 stores the encrypted refresh token separately from its encryption key, your calendar selections, sync status and a display copy of events from 30 days ago through 365 days ahead. That copy refreshes automatically, including while the app is closed. A temporary error can leave the last successful copy visible.</p>
+      <p>GitHub Actions can trigger refreshes without receiving Google credentials or calendar events. SkyDark uses Google data only to provide calendar sharing and synchronization. It does not sell Google data, use it for advertising or train AI models with it. SkyDark’s use and transfer of information received from Google APIs follows the <a href="https://developers.google.com/terms/api-services-user-data-policy">Google API Services User Data Policy</a>, including its Limited Use requirements.</p>
+      <h3>Stop sharing and delete imported data</h3>
+      <p>On your phone or computer, open <strong>More → Sync to Google Calendar</strong> to update your selection or disconnect. Signing out alone leaves the calendar connected. Disconnecting or removing the member from the household deletes that connection, its token and its imported events from the live database. Screens update on their next refresh. Another member’s copy of a shared event may remain. Google originals stay in Google Calendar.</p>
+      <p>SkyDark also requests revocation. You can remove access yourself in <a href="https://myaccount.google.com/connections">Google Account connections</a>. When SkyDark detects expired or revoked access it clears the unusable token and hides imported events. Incomplete connections are eligible for cleanup after 15 minutes. Provider backups can retain deleted records until they expire.</p>
+    </section>
+    <section id="terms">
+      <h2>Terms of use</h2>
+      <p>Use SkyDark to organize plans with your household. Invite people and pair screens you trust. Only share calendars and content you have permission to share. Keep your password, PIN, invitation links and recovery code private.</p>
+      <p>Household changes affect other members. Removing a member ends access and removes their Google connection. Other shared records and the SkyDark account can remain. Edit or delete household items using the controls available to your role.</p>
+      <p>Keep Google Calendar up to date for imported events. Network availability, Google permissions and service limits can delay updates. Check the original calendar for time-critical plans.</p>
+      <h3>Questions or requests</h3>
+      <p>For privacy, access or deletion requests, contact the SkyDark operator using the support email on Google’s SkyDark consent screen. Never include passwords, tokens or recovery codes.</p>
+    </section>
+  </main>
+  <footer><a href="/skydark/">Back to SkyDark</a></footer>
+</body>
+</html>
