@@ -59,6 +59,11 @@ const html = template.replace(/\{\{([A-Z_]+)\}\}/g, (_, key) => {
   if (!(key in values)) throw Error(`Unknown template token: ${key}`);
   return values[key];
 });
+// Keep the direct-link game out of the launcher, including search and featured cards.
+const unlistedGame = /\bgigi\b|cotton[\s-]*candy[\s-]*moon[\s-]*quest/i;
+if (unlistedGame.test(html) || unlistedGame.test(await readFile(path.join(root, 'src', 'app.js'), 'utf8'))) {
+  throw Error('The /gigi/ game must stay off the homepage. Keep it only in preserveDirectories.');
+}
 await mkdir(output, {recursive:true});
 for (const directory of config.preserveDirectories) {
   await cp(path.join(root, directory), path.join(output, directory), {recursive:true});
